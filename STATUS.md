@@ -218,7 +218,6 @@
 | fordham | Baseball | ⚪ off (waiting) |  |
 | fordham | Football | ⚪ off (waiting) |  |
 | fordham | Softball | ⚪ off (waiting) |  |
-| fordham | Water Polo | ⚪ off (waiting) |  |
 | fresno-state | Baseball | ⚪ off (waiting) |  |
 | fresno-state | Softball | ⚪ off (waiting) |  |
 | fresno-state | Water Polo | ⚪ off (waiting) |  |
@@ -539,7 +538,6 @@
 | princeton | Football | ⚪ off (waiting) |  |
 | princeton | Lacrosse | ⚪ off (waiting) |  |
 | princeton | Softball | ⚪ off (waiting) |  |
-| princeton | Water Polo | ⚪ off (waiting) |  |
 | providence | Lacrosse | ⚪ off (waiting) |  |
 | providence | Softball | ⚪ off (waiting) |  |
 | purdue | Baseball | ⚪ off (waiting) |  |
@@ -1123,6 +1121,7 @@
 | fordham | Basketball | ✅ off (passed) | Women's · Fordham vs Niagara · 2026-11-03T06:08:39.458Z |
 | fordham | Soccer | ✅ off (passed) | Men's · Fordham at Saint Louis · 2026-11-15T05:52:18.230Z |
 | fordham | Volleyball | ✅ off (passed) | Fordham at G Washington · 2026-10-24T01:59:34.211Z |
+| fordham | Water Polo | ✅ off (passed) | Fordham vs Princeton · 2026-12-04T23:30:50.496Z |
 | fresno-state | Basketball | ✅ off (passed) | Women's · Fresno State vs New Mexico · 2026-11-12T11:55:40.345Z |
 | fresno-state | Football | ✅ off (passed) | Fresno State at Texas St · 2026-11-15T05:52:12.733Z |
 | fresno-state | Soccer | ✅ off (passed) | Fresno State vs Oregon State · 2026-10-23T07:27:20.171Z |
@@ -1570,6 +1569,7 @@
 | princeton | Hockey | ✅ off (passed) | Princeton at Stonehill · 2026-10-31T06:18:49.556Z |
 | princeton | Soccer | ✅ off (passed) | Men's · Princeton at Brown · 2026-10-24T23:24:11.069Z |
 | princeton | Volleyball | ✅ off (passed) | Princeton vs Harvard · 2026-11-08T02:26:30.009Z |
+| princeton | Water Polo | ✅ off (passed) | Princeton at Fordham · 2026-12-04T23:31:10.756Z |
 | providence | Basketball | ✅ off (passed) | Women's · Providence vs Stonehill · 2026-11-04T07:24:47.728Z |
 | providence | Field Hockey | ✅ off (passed) | Providence vs Fairfield · 2026-10-25T19:08:42.177Z |
 | providence | Hockey | ✅ off (passed) | Providence at Maine · 2026-10-31T06:18:50.278Z |
@@ -1957,4 +1957,4 @@
 | youngstown-state | Soccer | ✅ off (passed) | Youngstown State at Robert Morris · 2026-10-31T20:40:53.113Z |
 | youngstown-state | Volleyball | ✅ off (passed) | Youngstown State vs N Illinois · 2026-10-24T21:15:41.745Z |
 
-Done 1129/1956; on 0; off 825; failing 2.
+Done 1131/1956; on 0; off 823; failing 2.

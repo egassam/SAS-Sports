@@ -7153,7 +7153,13 @@
    "verified_detail": "final W, 3-2"
   },
   "fordham|Water Polo": {
-   "state": "off"
+   "state": "done",
+   "last_check": "2026-12-04T23:30:50.496Z",
+   "last_detail": "final L, 10-18",
+   "game": null,
+   "verified_at": "2026-12-04T23:30:50.496Z",
+   "verified_game": "Fordham vs Princeton",
+   "verified_detail": "final L, 10-18"
   },
   "george-mason|Baseball": {
    "state": "off"
@@ -9922,7 +9928,13 @@
    "verified_detail": "final L, 2-3"
   },
   "princeton|Water Polo": {
-   "state": "off"
+   "state": "done",
+   "last_check": "2026-12-04T23:31:10.756Z",
+   "last_detail": "final W, 18-10",
+   "game": null,
+   "verified_at": "2026-12-04T23:31:10.756Z",
+   "verified_game": "Princeton at Fordham",
+   "verified_detail": "final W, 18-10"
   },
   "fairfield|Baseball": {
    "state": "off"
@@ -12818,6 +12830,6 @@
   }
  },
  "version": "4.334.0-golf-cups",
- "updated_at": "2026-11-25T09:46:15.755Z",
+ "updated_at": "2026-12-04T23:31:10.761Z",
  "base": "https://sas-sports.lovetogivepain.workers.dev"
 }
