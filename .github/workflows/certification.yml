@@ -45,7 +45,13 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const {schools} = require('./tests/certified-schools.json');
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `schools=${JSON.stringify(schools.map(s => s.id))}\n`);
+          // GitHub refuses a matrix of more than 256 jobs and then fails the
+          // whole run without starting it (315 schools on 2026-12-14). Each
+          // job checks a batch of schools, so the list can keep growing.
+          const ids = schools.map(s => s.id), size = 8, batches = [];
+          for (let i = 0; i < ids.length; i += size) batches.push(ids.slice(i, i + size).join(','));
+          if (batches.length > 256) throw new Error(`${batches.length} batches: raise the batch size`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `schools=${JSON.stringify(batches)}\n`);
           NODE
 
   live-certified-schools:
@@ -67,13 +73,13 @@ jobs:
       # the test runner itself from creating false resource-limit failures.
       max-parallel: 1
       matrix:
-        school: ${{ fromJSON(needs.certification-matrix.outputs.schools) }}
+        schools: ${{ fromJSON(needs.certification-matrix.outputs.schools) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tests/validate-schools.mjs --schools=${{ matrix.school }}
+      - run: node tests/validate-schools.mjs --schools=${{ matrix.schools }}
 
   cross-school-isolation:
     if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.full_audit) }}
