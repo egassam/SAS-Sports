@@ -570,9 +570,13 @@ assert.ok(requests.every(url=>finals.some(e=>e.recap_url===url)),'only the game 
   // past tournament without a team result).
   const asked=[];
   const feedFetch=async url=>{asked.push(String(url));const body=String(url).endsWith('/mens-tennis/schedule')?fixture('mens-tennis-schedule.html.gz'):String(url).endsWith('/womens-tennis/schedule')?fixture('womens-tennis-schedule.html.gz'):recapFixtures.get(String(url));if(body==null)return new Response('missing',{status:404});return new Response(body,{status:200,headers:{'content-type':'text/html'}});};
-  const live=Function(...Object.keys(deps),source+';return fetchLive;')(...Object.values({...deps,fetch:feedFetch}));
+  // fetchLive reads the clock, so it is pinned to a day in the fixture's
+  // season: on the real clock the NCAA National Championship (Nov 19-24,
+  // 2026) became a past tournament and this check failed from Nov 24 on.
+  const fixtureNow=Date.parse('2026-11-01T18:00:00Z');
+  class FixtureDate extends Date{constructor(...args){super(...(args.length?args:[fixtureNow]));}static now(){return fixtureNow;}}
+  const live=Function(...Object.keys(deps),'Date',source+';return fetchLive;')(...Object.values({...deps,fetch:feedFetch}),FixtureDate);
   const feed=await live('arizona','Tennis');
-  // (fetchLive reads the real clock: tournaments now in progress may have ended.)
   const kept=feed.events.filter(e=>e.status==='Final');
   assert.ok(kept.some(e=>e.opponent==='Kinlen & Vivian Gee Wildcat Invite'&&e.recap_url==='https://arizonawildcats.com/news/2026/9/14/mens-tennis-wildcats-close-out-a-successful-weekend-at-home'));
   assert.ok(!kept.some(e=>['ITA All Americans','ITA All-Americans','W50 Berkeley'].includes(e.opponent)),'past tournaments without a story are not listed');

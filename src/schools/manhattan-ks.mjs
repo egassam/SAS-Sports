@@ -107,7 +107,7 @@ export const manhattanKsSchool={
     // Bound; wrestling, boys swimming and bowling meets.
     Basketball:[{calendar:/^Varsity Girls Basketball$/i,maxpreps:'basketball/girls',label:'Girls',bound:['Girls Basketball']},{calendar:/^Varsity Boys Basketball$/i,maxpreps:'basketball',label:'Boys',bound:['Boys Basketball']}],
     Wrestling:[{calendar:/^Varsity Girls Wrestling$/i,meet:true,label:'Girls'},{calendar:/^Varsity Boys Wrestling$/i,meet:true,label:'Boys'}],
-    'Swimming & Diving':[{calendar:/^Boys Swimming$/i,meet:true,label:'Boys'}],
+    'Swimming & Diving':[{calendar:/^Boys Swim(?:ming)?$/i,meet:true,label:'Boys'}],
     Bowling:[{calendar:/^Bowling$/i,meet:true}],
     // Varsity races only (the JV and C races are run at the same meets).
     // MileSplit Live: Manhattan High School's MileSplit team id; its meets in
