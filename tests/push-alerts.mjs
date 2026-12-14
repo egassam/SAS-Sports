@@ -200,7 +200,7 @@ assert.equal(run.alerts.length,0,'one final per game');
 // The test alert, then a phone that dropped the subscription (410) is deleted.
 const test=await (await call('/api/push/test',{endpoint:subscription.endpoint})).json();
 assert.deepEqual(test,{sent:true,status:201});
-assert.equal(decrypt(Buffer.from(sent.at(-1).init.body),ua,auth).title,'SAS Sports alerts are on');
+assert.equal(decrypt(Buffer.from(sent.at(-1).init.body),ua,auth).title,'No SAS Sports alerts are on');
 assert.equal((await call('/api/push/test',{endpoint:subscription.endpoint})).status,429,'one test every 30 seconds');
 // Feedback alerts for the owner (user, November 23, 2026: "I want to be
 // notified when I get feedback").

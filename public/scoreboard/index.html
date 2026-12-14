@@ -125,7 +125,7 @@ function render(){
     bottom=`<div class="bottom" style="grid-template-columns:1fr"><div><div class="clock" id="clock">${g.status==='scheduled'?'0:00':clockText()}</div><div class="period">${esc(g.summary)}${s.period===5?` · PKs ${s.pks.away}–${s.pks.home}`:''}</div></div></div>`;
   }
   const chip=g.status==='live'?'<span class="status-chip live">● Live</span>':g.status==='final'?'<span class="status-chip final">Final</span>':'<span class="status-chip">Starts '+esc(g.start_at?new Date(g.start_at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'soon')+'</span>';
-  stage.innerHTML=`<div class="top"><span>${esc(g.sport)}${g.venue?' · '+esc(g.venue):''}</span>${chip}</div><div class="teams">${team('away')}${team('home')}</div>${bottom}<div class="foot"><span>SAS Sports · live from the school scorekeeper</span><span id="stale"></span></div>`;
+  stage.innerHTML=`<div class="top"><span>${esc(g.sport)}${g.venue?' · '+esc(g.venue):''}</span>${chip}</div><div class="teams">${team('away')}${team('home')}</div>${bottom}<div class="foot"><span>No SAS Sports · live from the school scorekeeper</span><span id="stale"></span></div>`;
 }
 // Every other sport: the display the game describes (view).
 function renderGeneric(stage){
@@ -144,7 +144,7 @@ function renderGeneric(stage){
     const log=v.log?.length?`<ul class="log">${v.log.slice(-5).reverse().map(l=>`<li><b>${esc(l.label||'')}</b> ${esc(l.text)}</li>`).join('')}</ul>`:'';
     body=`<div class="teams">${team('away')}${team('home')}</div><div class="bottom" style="grid-template-columns:auto 1fr"><div>${clock}${current}<div class="period">${esc(v.kind==='sets'&&live&&v.period?v.period:g.summary)}</div>${v.chips?.length&&live?`<div class="chips">${v.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}</div><div>${t}${log}</div></div>`;
   }
-  stage.innerHTML=`<div class="top"><span>${esc(g.sport)}${g.venue?' · '+esc(g.venue):''}</span>${chip}</div>${body}<div class="foot"><span>SAS Sports · live from the school scorekeeper</span><span id="stale"></span></div>`;
+  stage.innerHTML=`<div class="top"><span>${esc(g.sport)}${g.venue?' · '+esc(g.venue):''}</span>${chip}</div>${body}<div class="foot"><span>No SAS Sports · live from the school scorekeeper</span><span id="stale"></span></div>`;
 }
 function renderStale(){const el=$('#stale');if(!el)return;const age=Date.now()-lastOk;el.innerHTML=age>10000?'<span class="stale">Reconnecting…</span>':''}
 

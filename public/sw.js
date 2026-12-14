@@ -3,7 +3,7 @@
 // no connection. It never caches scores: the page, /api/*, /live/* and every
 // other request go to the network exactly as they do without it. Only the
 // offline page and the app icons are kept on the device.
-const CACHE='sas-sports-shell-v1';
+const CACHE='sas-sports-shell-v2';
 // Cloudflare serves public/offline.html at /offline (/offline.html redirects,
 // and a redirected answer cannot stand in for a page).
 const OFFLINE='/offline';
@@ -44,7 +44,7 @@ self.addEventListener('fetch',event=>{
 self.addEventListener('push',event=>{
   let data={};
   try{data=event.data?event.data.json():{}}catch{data={body:event.data?.text()||''}}
-  event.waitUntil(self.registration.showNotification(data.title||'SAS Sports',{
+  event.waitUntil(self.registration.showNotification(data.title||'No SAS Sports',{
     body:data.body||'',icon:'/icons/icon-192.png',tag:data.tag||undefined,renotify:Boolean(data.tag),data:{url:data.url||'/'}
   }));
 });

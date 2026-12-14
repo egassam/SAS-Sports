@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07111f">
-<title>SAS Sports</title>
+<title>No SAS Sports</title>
 <!-- Installable app (PWA): manifest, icons, service worker /sw.js -->
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SAS Sports">
+<meta name="apple-mobile-web-app-title" content="No SAS Sports">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <!-- compatibility baseline: Web Test v2.0.2 -->
 <style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f8fafc;background:#07111f;--panel:#0d1b2d;--panel2:#11243a;--line:#213751;--muted:#9db0c7;--accent:#42d3ff;--accent2:#7cf7c4;--warn:#ffd27a;--danger:#ff7a90}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#102b49 0,#07111f 40%,#050b14 100%)}button,select,input{font:inherit}.shell{max-width:1160px;margin:auto;padding:16px 14px 72px}.brandbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.mark{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-weight:950;letter-spacing:-1px;color:#07111f;background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 10px 30px rgba(66,211,255,.14)}.brand h1{margin:0;font-size:25px;line-height:1}.brand p{margin:5px 0 0;color:var(--muted);font-size:13px}.live-dot{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--accent2);box-shadow:0 0 14px var(--accent2);margin-right:6px}.hero{background:linear-gradient(145deg,rgba(17,36,58,.97),rgba(8,21,36,.97));border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.25)}.level-switch{display:flex;gap:4px;padding:4px;margin-bottom:14px;background:#081524;border:1px solid #29435f;border-radius:14px;width:max-content;max-width:100%}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#102b49 0,#07111f 40%,#050b14 100%)}button,select,input{font:inherit}.shell{max-width:1160px;margin:auto;padding:16px 14px 72px}.brandbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.mark{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-weight:950;letter-spacing:-1px;color:#07111f;background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 10px 30px rgba(66,211,255,.14)}.brand h1{margin:0;font-size:25px;line-height:1}.logo-mark{flex:none;width:50px;height:50px;display:block}.wordmark{font-weight:800;letter-spacing:-.01em}.wordmark .wm-no{font-weight:500;font-style:italic}.wordmark .wm-sas{font-weight:900;font-style:italic;color:#93b4ff;padding:0 .12em;margin:0 .02em;border-radius:.2em;background:linear-gradient(to bottom,transparent 62%,#1e3a8a 62%,#1e3a8a 92%,transparent 92%)}.brand p{margin:5px 0 0;color:var(--muted);font-size:13px}.live-dot{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--accent2);box-shadow:0 0 14px var(--accent2);margin-right:6px}.hero{background:linear-gradient(145deg,rgba(17,36,58,.97),rgba(8,21,36,.97));border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.25)}.level-switch{display:flex;gap:4px;padding:4px;margin-bottom:14px;background:#081524;border:1px solid #29435f;border-radius:14px;width:max-content;max-width:100%}
 .level{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#cfe0f2;border:0;border-radius:10px;padding:8px 14px;font-weight:850}
 .level.active{background:var(--team-primary,linear-gradient(135deg,var(--accent2),var(--accent)));color:var(--theme-on-accent,#07111f)}
 .level:disabled{cursor:not-allowed;color:#7f93a8}
@@ -209,7 +209,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .athlete-instagram{font-size:9px;letter-spacing:0;flex-wrap:wrap}
 @media(max-width:560px){
   .hero{padding:10px}.brandbar{margin-bottom:10px}
-  .brand h1{font-size:23px}.mark{width:44px;height:44px}
+  .brand h1{font-size:23px}.mark,.logo-mark{width:44px;height:44px}
   .hero .statusline{flex-direction:row;flex-wrap:wrap;gap:2px 8px}
   .featured{padding:12px 10px}.featured-row{gap:7px}
   .athlete-card{display:flex;flex-direction:column;min-height:0;padding-top:10px}
@@ -344,7 +344,7 @@ body{background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--team
 </div>
 <div class="shell">
 <header class="brandbar">
-  <div class="brand"><div class="mark">SAS</div><div><h1>SAS Sports</h1><p>Every sport. Every level. All live.</p></div></div>
+  <div class="brand"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><path d="M7.54 0.19C11.59 0.19 14.03 -1.56 14.03 -4.73C14.03 -7.15 12.56 -8.87 9.02 -9.62L7.71 -9.9C6.2 -10.23 5.56 -10.67 5.56 -11.43C5.56 -12.14 6.16 -12.65 7.5 -12.65C8.91 -12.65 9.57 -12.04 9.65 -11H13.81C13.79 -14.14 11.38 -16.22 7.5 -16.22C3.7 -16.22 1.03 -14.17 1.03 -11.13C1.03 -8.63 2.76 -7.22 5.59 -6.62L7.2 -6.27C8.97 -5.9 9.6 -5.45 9.6 -4.73C9.6 -3.93 8.86 -3.37 7.48 -3.37C5.8 -3.37 4.82 -4.16 4.75 -5.63H0.62C0.64 -1.61 3.36 0.19 7.54 0.19ZM14.65 0H19.5L20.38 -3.07H25.3L26.23 0H31.15L25.76 -16.01H19.83ZM21.31 -6.32C21.87 -8.27 22.32 -10.36 22.76 -12.45C23.24 -10.36 23.76 -8.27 24.34 -6.32ZM38.68 0.19C42.73 0.19 45.17 -1.56 45.17 -4.73C45.17 -7.15 43.7 -8.87 40.16 -9.62L38.85 -9.9C37.34 -10.23 36.71 -10.67 36.71 -11.43C36.71 -12.14 37.3 -12.65 38.64 -12.65C40.05 -12.65 40.71 -12.04 40.79 -11H44.96C44.93 -14.14 42.52 -16.22 38.64 -16.22C34.84 -16.22 32.17 -14.17 32.17 -11.13C32.17 -8.63 33.9 -7.22 36.73 -6.62L38.34 -6.27C40.11 -5.9 40.74 -5.45 40.74 -4.73C40.74 -3.93 40 -3.37 38.62 -3.37C36.94 -3.37 35.96 -4.16 35.89 -5.63H31.76C31.79 -1.61 34.5 0.19 38.68 0.19Z" fill="#fff" transform="translate(4 40.5) scale(0.95)"/><path d="M8.21 99.71C5.72 98.74 4.30 96.94 3.08 93.20C2.42 91.17 2.35 91.00 1.61 90.12C0.09 88.28 -0.37 85.95 0.51 84.46C0.85 83.88 2.91 81.90 4.57 80.56C9.88 76.25 10.22 75.68 10.23 70.99C10.24 68.85 10.24 68.85 9.48 67.15C8.08 64.02 7.66 61.56 7.66 56.62C7.66 53.95 7.46 52.78 6.65 50.65C5.58 47.85 5.38 46.65 5.60 44.57C5.75 43.15 5.74 43.00 5.37 41.61C4.86 39.70 4.87 38.85 5.44 37.20C5.79 36.19 5.89 35.62 5.89 34.77C5.90 32.82 6.11 31.91 6.97 30.07C9.80 24.05 10.07 22.80 10.31 14.21C10.46 8.65 10.50 8.09 10.84 7.03C11.29 5.66 13.19 3.42 14.80 2.39C15.37 2.02 16.21 1.43 16.68 1.08C17.87 0.16 18.34 0.00 19.85 0.00C22.52 0.00 23.51 0.51 25.13 2.72C27.30 5.69 27.49 6.17 27.69 9.43C27.91 12.86 28.04 13.53 28.86 15.30C29.85 17.43 29.91 17.73 30.00 21.41C30.09 25.06 30.04 25.46 29.12 27.74C28.48 29.34 28.38 30.39 28.70 31.82C28.79 32.19 28.93 33.42 29.01 34.55C29.10 35.68 29.20 36.70 29.24 36.82C29.27 36.94 29.40 37.87 29.53 38.88C29.65 39.89 29.92 41.55 30.11 42.56C30.82 46.27 31.07 48.86 31.07 52.67C31.07 54.29 31.15 56.48 31.24 57.53C31.52 60.78 31.51 60.88 30.74 62.53C29.80 64.54 29.78 64.82 30.32 67.02C31.18 70.48 31.10 72.64 30.04 74.84C29.71 75.54 29.33 76.66 29.17 77.42C28.68 79.71 28.40 79.94 25.78 80.20C22.71 80.51 21.32 81.24 20.45 83.01C19.46 85.01 20.09 87.61 21.98 89.36C24.42 91.63 24.59 91.88 24.59 93.24C24.60 95.97 23.16 97.01 19.09 97.22C14.80 97.44 14.79 97.45 12.53 99.18C11.39 100.05 9.63 100.27 8.21 99.71Z" fill="#fff" transform="translate(51.1 10) scale(0.26)"/><circle cx="55.2" cy="39" r="2.3" fill="#fff"/><path d="M10 49 L21 52 L44 45" fill="none" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1 class="wordmark"><span class="wm-no">No</span> <span class="wm-sas">SAS</span> <span class="wm-sports">Sports</span></h1><p>Every sport. Every level. All live.</p></div></div>
   <div class="pill"><span class="live-dot"></span>Web Test v2.1 Live</div>
   <button type="button" class="ghost install-app" id="alertsButton" aria-expanded="false" aria-controls="alertsPanel" hidden>Alerts</button>
   <button type="button" class="ghost install-app" id="calendarButton" aria-label="Add to calendar" aria-expanded="false" aria-controls="calendarPanel">Calendar</button>
@@ -374,14 +374,14 @@ body{background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--team
     <button class="tab" data-view="roster" aria-pressed="false" hidden>Roster</button>
     <button class="tab" data-view="tonight" aria-pressed="false" hidden>Tonight</button>
   </div>
-  <div class="statusline"><div id="status">Loading SAS Sports…</div><div id="schoolMeta"></div></div>
+  <div class="statusline"><div id="status">Loading No SAS Sports…</div><div id="schoolMeta"></div></div>
   <nav id="sportNav" class="sport-nav"></nav>
 </section>
 <div id="demoPanel" class="demo-panel" hidden><strong>DEMO · Sample game, not a live score</strong><span id="demoStep">Sample score shown in the Live tab.</span><button id="demoAdvance" class="ghost" type="button">Show Final</button></div>
 <section id="fieldLive" class="field-live" hidden aria-live="polite"></section>
 <section id="videoDock" class="video-dock" hidden></section>
 <main id="feed" class="feed"></main>
-<div class="footer-note" id="timeZoneNote"></div><div class="footer-note">SAS Sports · school-first web test · live official-source refresh · v1.8 reconciliation engine</div>
+<div class="footer-note" id="timeZoneNote"></div><div class="footer-note">No SAS Sports · school-first web test · live official-source refresh · v1.8 reconciliation engine</div>
 </div>
 <div id="modalWrap" class="modal-backdrop" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1831,7 +1831,7 @@ async function loadSchools(){
   // then the saved team's menus.
   await ensureEntries([savedSchool(),...favoriteSchoolIds(),...featuredPairs.map(p=>p[0])]);
   try{await populateSchoolControls()}
-  catch(err){status.textContent='Could not load the team menus; reconnecting to the SAS Sports backend…';throw err}
+  catch(err){status.textContent='Could not load the team menus; reconnecting to the No SAS Sports backend…';throw err}
   // The team's own sports as soon as its card is known (not the generic list
   // until the feed answers).
   populateSportFilter();
@@ -1975,7 +1975,7 @@ async function loadFeed(forceRefresh=false,{automatic=false}={}){
     if(err?.name==='AbortError'||generation!==feedGeneration)return;
     console.error(err);
     const network=err instanceof TypeError&&/fetch|load failed|network/i.test(String(err?.message||''));
-    status.textContent=network?'SAS Sports could not reach its live web backend.':`SAS Sports hit a problem loading this page (${String(err?.message||err).slice(0,120)}).`;
+    status.textContent=network?'No SAS Sports could not reach its live web backend.':`No SAS Sports hit a problem loading this page (${String(err?.message||err).slice(0,120)}).`;
     // Keep what already loaded; only an empty page gets the message.
     if(!feed.querySelector('.sport,.home-section,.card,.wk-tile'))feed.innerHTML=network?'<div class="empty">Live backend connection failed. Check the connection and tap ↻ to try again.</div>':`<div class="empty">Something went wrong loading this page. Tap ↻ to try again.<br><small>${esc(String(err?.message||err).slice(0,160))}</small></div>`;
   }
@@ -2118,7 +2118,7 @@ sportFilter.addEventListener('change',()=>{
 });
 search.addEventListener('input',()=>render(displayedGroups()));
 tabs.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;currentView=b.dataset.view;tabs.querySelectorAll('.tab').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});render(displayedGroups());if(currentView==='news'&&currentGroups.length)loadNews(feedGeneration,activeFeedController?.signal).catch(()=>{})});
-favorite.addEventListener('click',()=>{const favorites=favoriteSchoolIds(),on=favorites.includes(school.value);saveFavoriteSchoolIds(on?favorites.filter(id=>id!==school.value):[...favorites,school.value]);updateFavorite();const team=catalogEntry(school.value)?.name||'Team';status.textContent=on?`${team} removed from your favorite teams.`:`★ ${team} added to your SAS Sports homepage favorites.`});
+favorite.addEventListener('click',()=>{const favorites=favoriteSchoolIds(),on=favorites.includes(school.value);saveFavoriteSchoolIds(on?favorites.filter(id=>id!==school.value):[...favorites,school.value]);updateFavorite();const team=catalogEntry(school.value)?.name||'Team';status.textContent=on?`${team} removed from your favorite teams.`:`★ ${team} added to your No SAS Sports homepage favorites.`});
 $('#modalClose').addEventListener('click',closeModal); modalWrap.addEventListener('click',e=>{if(e.target===modalWrap)closeModal()}); document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastFeedRefresh>(hasLiveEvents()?LIVE_REFRESH_MS:IDLE_REFRESH_MS))loadFeed(false,{automatic:true})});
 populateSportFilter();
@@ -2281,7 +2281,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
     ownerStrip.hidden=true;
     const when=at=>{try{return new Date(at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch{return at}};
     const st=u.ok?u.data:null,n=v=>Number(v||0).toLocaleString();
-    const usage=st?`<div class="usage"><b>People using SAS Sports</b> <span class="feedback-meta">(devices)</span><div class="usage-grid"><div><strong>${n(st.app.today)}</strong>today</div><div><strong>${n(st.app.week)}</strong>7 days</div><div><strong>${n(st.app.month)}</strong>30 days</div></div><div class="feedback-meta">${n(st.app.installed_month)} of the 30 days' devices have it installed · ${n(st.alerts_on)} with alerts on · Install page: ${n(st.install_page.today)} today, ${n(st.install_page.week)} in 7 days</div><div class="usage-bars" aria-label="Devices per day, last 14 days">${(()=>{const max=Math.max(1,...st.days.map(d=>d.devices));return st.days.map(d=>`<span title="${esc(d.day)}: ${d.devices}" style="height:${Math.max(2,Math.round(d.devices/max*36))}px"></span>`).join('')})()}</div><div class="feedback-meta">Last 14 days${st.counting_since?` · counting since ${esc(st.counting_since)}`:''}</div></div>`:'';
+    const usage=st?`<div class="usage"><b>People using No SAS Sports</b> <span class="feedback-meta">(devices)</span><div class="usage-grid"><div><strong>${n(st.app.today)}</strong>today</div><div><strong>${n(st.app.week)}</strong>7 days</div><div><strong>${n(st.app.month)}</strong>30 days</div></div><div class="feedback-meta">${n(st.app.installed_month)} of the 30 days' devices have it installed · ${n(st.alerts_on)} with alerts on · Install page: ${n(st.install_page.today)} today, ${n(st.install_page.week)} in 7 days</div><div class="usage-bars" aria-label="Devices per day, last 14 days">${(()=>{const max=Math.max(1,...st.days.map(d=>d.devices));return st.days.map(d=>`<span title="${esc(d.day)}: ${d.devices}" style="height:${Math.max(2,Math.round(d.devices/max*36))}px"></span>`).join('')})()}</div><div class="feedback-meta">Last 14 days${st.counting_since?` · counting since ${esc(st.counting_since)}`:''}</div></div>`:'';
     show(`${usage}<b>Feedback</b> · ${notes.length?`${notes.length} latest`:'none yet'}<div class="feedback-list">${notes.map(n=>`<div class="feedback-note"><div class="feedback-meta">${esc(names[n.kind]||'Other')} · ${esc(when(n.at))}${n.team?` · ${esc(n.team)}`:''}</div><div class="feedback-text">${esc(n.message)}</div>${n.contact?`<div class="feedback-meta">Reply to: ${esc(n.contact)}</div>`:''}</div>`).join('')}</div><div class="alerts-actions"><button type="button" class="ghost" data-alerts="close">Close</button></div>`);
   };
   // A phone whose service worker is slow to answer still gets an answer.
@@ -2323,7 +2323,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
     try{
       let s=await current();
       if(!s){
-        if(Notification.permission==='denied'){show('Alerts are blocked for SAS Sports in this browser’s settings. Allow notifications there, then try again.');return}
+        if(Notification.permission==='denied'){show('Alerts are blocked for No SAS Sports in this browser’s settings. Allow notifications there, then try again.');return}
         const answer=await Notification.requestPermission();
         if(answer!=='granted'){show('Alerts stay off: notifications were not allowed.');return}
         s=await (await registration()).pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(config.public_key)});

@@ -30,10 +30,10 @@ assert.equal(CALENDAR_PAIRS_MAX,12);
 
 // The past 30 days' finals and every coming game, in order.
 assert.deepEqual(calendarEvents(feeds,{now}).map(x=>x.event.id),['ksu-ku','ksu-arizona','ksu-isu']);
-const ics=calendarIcs(feeds,{name:'K-State · SAS Sports',appUrl:'https://sas.example',now});
+const ics=calendarIcs(feeds,{name:'K-State · No SAS Sports',appUrl:'https://sas.example',now});
 const lines=ics.split('\r\n');
 assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
-assert.equal(lines[0],'BEGIN:VCALENDAR');assert.ok(lines.includes('X-WR-CALNAME:K-State · SAS Sports'));
+assert.equal(lines[0],'BEGIN:VCALENDAR');assert.ok(lines.includes('X-WR-CALNAME:K-State · No SAS Sports'));
 assert.ok(lines.every(l=>new TextEncoder().encode(l).length<=75),'every line folded at 75 octets');
 const unfolded=ics.replace(/\r\n /g,'');
 const vevent=id=>unfolded.split('BEGIN:VEVENT').find(b=>b.includes(`UID:${id}@sas-sports`));
@@ -66,7 +66,7 @@ const waits=[];const ask=q=>handler.fetch(new Request(`${origin}/live/calendar.i
 const r=await ask('?pairs=kstate%7CFootball');
 assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/^text\/calendar/);
 const body=await r.text();
-assert.match(body,/X-WR-CALNAME:K-State · SAS Sports/);
+assert.match(body,/X-WR-CALNAME:K-State · No SAS Sports/);
 assert.match(body.replace(/\r\n /g,''),/UID:ksu-arizona@sas-sports/);
 assert.equal((await ask('')).status,400);
 assert.equal((await ask(`?pairs=${encodeURIComponent(Array.from({length:13},(_,i)=>`kstate|Sport${i}`).join(','))}`)).status,400);

@@ -24,7 +24,7 @@ assert.ok(!/href="\/get\//.test(app),'the app does not link to the download page
 assert.ok(!app.includes('feedbackLink'),'the app has no Feedback link');
 // Detailed Apple steps (user: "Make sure it has detailed instructions for how
 // to install it on Apple").
-for(const text of ['Open in Safari','Edit Actions','Open as Web App','iOS 26','iPad','Settings → Notifications → SAS Sports','Always open SAS Sports from that icon'])assert.ok(page.includes(text),`the iPhone steps cover "${text}"`);
+for(const text of ['Open in Safari','Edit Actions','Open as Web App','iOS 26','iPad','Settings → Notifications → No SAS Sports','Always open No SAS Sports from that icon'])assert.ok(page.includes(text),`the iPhone steps cover "${text}"`);
 assert.match(page,/id="inAppNote" hidden/,'the in-app browser note starts hidden');
 assert.match(worker,/url\.pathname==='\/api\/feedback'\)return feedbackRoute/,'the Worker routes /api/feedback');
 assert.ok(!/run_worker_first[^\]]*\/get/.test(readFileSync(new URL('../wrangler.jsonc',import.meta.url),'utf8')),'/get is a static asset');

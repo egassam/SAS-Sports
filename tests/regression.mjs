@@ -439,7 +439,7 @@ contains(page,/const groups=LEVELS\.map\(level=>\[level,favorites\.filter/,'My T
 contains(page,/data-move-up=.*data-move-down=.*data-remove-favorite=/,'Each favorite must move up, move down and be removed from the list');
 contains(page,/★ Favorited/,'Selected homepage team must have a clear favorite label');
 contains(page,/>☆ Favorite<\/button>/,'Users must have a clear control for choosing a homepage team');
-contains(page,/added to your SAS Sports homepage favorites/,'Favorite selection must provide confirmation');
+contains(page,/added to your No SAS Sports homepage favorites/,'Favorite selection must provide confirmation');
 
 // The selected sport's feed must survive a transient Worker failure. Cloudflare
 // serves Error 1102 (Worker exceeded resource limits) as HTTP 503; one such

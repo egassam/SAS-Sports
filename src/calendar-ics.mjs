@@ -40,8 +40,8 @@ export function calendarEvents(feeds,{now=new Date()}={}){
   return out.sort((a,b)=>String(a.event.start_time).localeCompare(String(b.event.start_time)));
 }
 
-export function calendarIcs(feeds,{name='SAS Sports',appUrl='',now=new Date()}={}){
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SAS Sports//Schedules//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',`X-WR-CALNAME:${icsText(name)}`,'X-WR-CALDESC:Games from SAS Sports','REFRESH-INTERVAL;VALUE=DURATION:PT2H','X-PUBLISHED-TTL:PT2H'];
+export function calendarIcs(feeds,{name='No SAS Sports',appUrl='',now=new Date()}={}){
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//No SAS Sports//Schedules//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',`X-WR-CALNAME:${icsText(name)}`,'X-WR-CALDESC:Games from No SAS Sports','REFRESH-INTERVAL;VALUE=DURATION:PT2H','X-PUBLISHED-TTL:PT2H'];
   for(const {event:e,feed} of calendarEvents(feeds,{now})){
     const tz=feed.timeZone||'America/Chicago',timed=hasClock(e);
     const final=e.status==='Final'&&e.headline&&!e.no_result_posted;
