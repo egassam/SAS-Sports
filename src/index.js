@@ -352,7 +352,7 @@ import {applyCollegeXcTimerMeets} from './college-xc-timers.mjs';
 import {feedbackRoute,FEEDBACK_TABLE_SQL} from './feedback.mjs';
 import {usageRoute,usageStats} from './usage.mjs';
 
-const VERSION='4.334.0-golf-cups';
+const VERSION='4.335.0-no-sas-sports';
 
 const FEED_FRESH_MS=25*1000;
 // A feed with a game in progress is rebuilt sooner: the page re-fetches it
@@ -7254,7 +7254,7 @@ async function pushRoute(request,env,url){
     if(!sub)return json({detail:'Not subscribed'},404);
     if(sub.last_sent&&Date.now()-Date.parse(sub.last_sent)<30000)return json({detail:'One test every 30 seconds'},429);
     let result;
-    try{result=await sendPush(sub,{title:'SAS Sports alerts are on',body:"You'll get an alert when a favorite's game starts and when it ends.",url:'/',tag:'test'},{...await pushKeys(env),fetchImpl:fetch})}
+    try{result=await sendPush(sub,{title:'No SAS Sports alerts are on',body:"You'll get an alert when a favorite's game starts and when it ends.",url:'/',tag:'test'},{...await pushKeys(env),fetchImpl:fetch})}
     catch(error){return json({sent:false,status:0,detail:`The alert could not be prepared: ${error?.name||'Error'}: ${error?.message||error}`},500)}
     if(result.gone){await db.prepare('DELETE FROM push_subscriptions WHERE scope=? AND endpoint=?').bind(scope,endpoint).run();return json({sent:false,status:result.status,detail:'The browser dropped this subscription'},410)}
     await db.prepare('UPDATE push_subscriptions SET last_sent=? WHERE scope=? AND endpoint=?').bind(at,scope,endpoint).run();
@@ -8054,7 +8054,7 @@ async function routeRequest(request,env,ctx){
         return{...copy,schoolName:entry?.name||school,timeZone:schoolTimeZone(entry||{id:school})};
       }))).filter(Boolean);
       const names=[...new Set(feeds.map(f=>catalogSchool(f.school)?.short_name||f.school))];
-      const name=url.searchParams.get('name')?.slice(0,60)||(names.length===1?`${names[0]} · SAS Sports`:'My teams · SAS Sports');
+      const name=url.searchParams.get('name')?.slice(0,60)||(names.length===1?`${names[0]} · No SAS Sports`:'My teams · No SAS Sports');
       const response=new Response(calendarIcs(feeds,{name,appUrl:url.origin}),{headers:{'content-type':'text/calendar; charset=utf-8','content-disposition':'inline; filename="sas-sports.ics"','cache-control':'public, max-age=1800','access-control-allow-origin':'*'}});
       if(feeds.length===pairs.length)ctx.waitUntil(cache.put(key,response.clone()));
       return response;

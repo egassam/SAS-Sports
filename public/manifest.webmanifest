@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "SAS Sports",
-  "short_name": "SAS Sports",
+  "name": "No SAS Sports",
+  "short_name": "No SAS Sports",
   "description": "Every sport. Every level. All live.",
   "start_url": "/",
   "scope": "/",

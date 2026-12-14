@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07111f">
-<title>Get SAS Sports</title>
-<meta name="description" content="SAS Sports: live scores, schedules and results for middle school, high school, college and pro teams. Free, installs from your browser in seconds.">
-<meta property="og:title" content="Get SAS Sports">
+<title>Get No SAS Sports</title>
+<meta name="description" content="No SAS Sports: live scores, schedules and results for middle school, high school, college and pro teams. Free, installs from your browser in seconds.">
+<meta property="og:title" content="Get No SAS Sports">
 <meta property="og:description" content="Every sport. Every level. All live. Install it free from your browser and follow your teams.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="/icons/icon-512.png">
@@ -14,7 +14,7 @@
 <link rel="icon" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SAS Sports">
+<meta name="apple-mobile-web-app-title" content="No SAS Sports">
 <style>
 :root{--bg:#07111f;--bg2:#0b1a2e;--card:#0f2138;--line:#1d3654;--text:#f8fafc;--muted:#9db0c7;--mint:#7cf7c4;--sky:#42d3ff;--gold:#ffd166;--red:#ff6b6b;
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);color-scheme:dark}
@@ -24,14 +24,14 @@ body{margin:0;background:radial-gradient(circle at 50% -10%,#123659 0,var(--bg) 
 a{color:var(--sky)}
 .wrap{max-width:880px;margin:0 auto;padding:0 16px}
 .top{display:flex;align-items:center;gap:10px;padding:14px 0}
-.mark{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:950;font-size:14px;letter-spacing:-.5px;color:var(--bg);background:linear-gradient(135deg,var(--mint),var(--sky))}
+.mark{flex:none;width:40px;height:40px;display:block}.wordmark{font-weight:800;letter-spacing:-.01em}.wordmark .wm-no{font-weight:500;font-style:italic}.wordmark .wm-sas{font-weight:900;font-style:italic;color:#93b4ff;padding:0 .12em;margin:0 .02em;border-radius:.2em;background:linear-gradient(to bottom,transparent 62%,#1e3a8a 62%,#1e3a8a 92%,transparent 92%)}
 .top b{font-size:17px}.top .open{margin-left:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:850;cursor:pointer;text-decoration:none;color:var(--bg);background:linear-gradient(135deg,var(--mint),var(--sky));min-height:44px}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.small{padding:8px 14px;min-height:36px;font-size:14px}
 .btn:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,.tab:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .hero{text-align:center;padding:28px 0 12px}
-.hero .mark{width:76px;height:76px;border-radius:22px;font-size:24px;margin:0 auto 16px;box-shadow:0 10px 40px rgba(66,211,255,.25)}
+.hero .mark{width:76px;height:76px;margin:0 auto 16px;filter:drop-shadow(0 10px 30px rgba(29,78,216,.35))}
 h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:0 0 10px;letter-spacing:-1px}
 .lead{color:var(--muted);font-size:clamp(16px,3.8vw,19px);max-width:560px;margin:0 auto 20px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -56,7 +56,7 @@ ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:28
 ul.plain{margin:0 0 6px;padding-left:20px;color:var(--text)}ul.plain li{margin:0 0 8px}
 ul.plain.sm{margin-top:8px;list-style:disc;color:var(--muted);font-size:15px}ul.plain.sm li{margin-bottom:6px}
 .plain-p{margin:0 0 8px}.sm{font-size:15px;color:var(--muted)}
-.mini{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-size:8px;font-weight:950;color:var(--bg);background:linear-gradient(135deg,var(--mint),var(--sky));vertical-align:-5px}
+.mini{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:-5px}
 .alert{margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1px solid #6b5d35;background:rgba(255,209,102,.1);color:#f3d98b;font-weight:700}
 .alert[hidden]{display:none}
 #iosLink{word-break:break-all}
@@ -103,13 +103,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 0 40px}
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="mark" aria-hidden="true">SAS</div><b>SAS Sports</b>
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><path d="M7.54 0.19C11.59 0.19 14.03 -1.56 14.03 -4.73C14.03 -7.15 12.56 -8.87 9.02 -9.62L7.71 -9.9C6.2 -10.23 5.56 -10.67 5.56 -11.43C5.56 -12.14 6.16 -12.65 7.5 -12.65C8.91 -12.65 9.57 -12.04 9.65 -11H13.81C13.79 -14.14 11.38 -16.22 7.5 -16.22C3.7 -16.22 1.03 -14.17 1.03 -11.13C1.03 -8.63 2.76 -7.22 5.59 -6.62L7.2 -6.27C8.97 -5.9 9.6 -5.45 9.6 -4.73C9.6 -3.93 8.86 -3.37 7.48 -3.37C5.8 -3.37 4.82 -4.16 4.75 -5.63H0.62C0.64 -1.61 3.36 0.19 7.54 0.19ZM14.65 0H19.5L20.38 -3.07H25.3L26.23 0H31.15L25.76 -16.01H19.83ZM21.31 -6.32C21.87 -8.27 22.32 -10.36 22.76 -12.45C23.24 -10.36 23.76 -8.27 24.34 -6.32ZM38.68 0.19C42.73 0.19 45.17 -1.56 45.17 -4.73C45.17 -7.15 43.7 -8.87 40.16 -9.62L38.85 -9.9C37.34 -10.23 36.71 -10.67 36.71 -11.43C36.71 -12.14 37.3 -12.65 38.64 -12.65C40.05 -12.65 40.71 -12.04 40.79 -11H44.96C44.93 -14.14 42.52 -16.22 38.64 -16.22C34.84 -16.22 32.17 -14.17 32.17 -11.13C32.17 -8.63 33.9 -7.22 36.73 -6.62L38.34 -6.27C40.11 -5.9 40.74 -5.45 40.74 -4.73C40.74 -3.93 40 -3.37 38.62 -3.37C36.94 -3.37 35.96 -4.16 35.89 -5.63H31.76C31.79 -1.61 34.5 0.19 38.68 0.19Z" fill="#fff" transform="translate(4 40.5) scale(0.95)"/><path d="M8.21 99.71C5.72 98.74 4.30 96.94 3.08 93.20C2.42 91.17 2.35 91.00 1.61 90.12C0.09 88.28 -0.37 85.95 0.51 84.46C0.85 83.88 2.91 81.90 4.57 80.56C9.88 76.25 10.22 75.68 10.23 70.99C10.24 68.85 10.24 68.85 9.48 67.15C8.08 64.02 7.66 61.56 7.66 56.62C7.66 53.95 7.46 52.78 6.65 50.65C5.58 47.85 5.38 46.65 5.60 44.57C5.75 43.15 5.74 43.00 5.37 41.61C4.86 39.70 4.87 38.85 5.44 37.20C5.79 36.19 5.89 35.62 5.89 34.77C5.90 32.82 6.11 31.91 6.97 30.07C9.80 24.05 10.07 22.80 10.31 14.21C10.46 8.65 10.50 8.09 10.84 7.03C11.29 5.66 13.19 3.42 14.80 2.39C15.37 2.02 16.21 1.43 16.68 1.08C17.87 0.16 18.34 0.00 19.85 0.00C22.52 0.00 23.51 0.51 25.13 2.72C27.30 5.69 27.49 6.17 27.69 9.43C27.91 12.86 28.04 13.53 28.86 15.30C29.85 17.43 29.91 17.73 30.00 21.41C30.09 25.06 30.04 25.46 29.12 27.74C28.48 29.34 28.38 30.39 28.70 31.82C28.79 32.19 28.93 33.42 29.01 34.55C29.10 35.68 29.20 36.70 29.24 36.82C29.27 36.94 29.40 37.87 29.53 38.88C29.65 39.89 29.92 41.55 30.11 42.56C30.82 46.27 31.07 48.86 31.07 52.67C31.07 54.29 31.15 56.48 31.24 57.53C31.52 60.78 31.51 60.88 30.74 62.53C29.80 64.54 29.78 64.82 30.32 67.02C31.18 70.48 31.10 72.64 30.04 74.84C29.71 75.54 29.33 76.66 29.17 77.42C28.68 79.71 28.40 79.94 25.78 80.20C22.71 80.51 21.32 81.24 20.45 83.01C19.46 85.01 20.09 87.61 21.98 89.36C24.42 91.63 24.59 91.88 24.59 93.24C24.60 95.97 23.16 97.01 19.09 97.22C14.80 97.44 14.79 97.45 12.53 99.18C11.39 100.05 9.63 100.27 8.21 99.71Z" fill="#fff" transform="translate(51.1 10) scale(0.26)"/><circle cx="55.2" cy="39" r="2.3" fill="#fff"/><path d="M10 49 L21 52 L44 45" fill="none" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="wordmark"><span class="wm-no">No</span> <span class="wm-sas">SAS</span> <span class="wm-sports">Sports</span></b>
     <a class="btn ghost small open" href="/">Open the app</a>
   </header>
 
   <main>
     <div class="hero">
-      <div class="mark" aria-hidden="true">SAS</div>
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><path d="M7.54 0.19C11.59 0.19 14.03 -1.56 14.03 -4.73C14.03 -7.15 12.56 -8.87 9.02 -9.62L7.71 -9.9C6.2 -10.23 5.56 -10.67 5.56 -11.43C5.56 -12.14 6.16 -12.65 7.5 -12.65C8.91 -12.65 9.57 -12.04 9.65 -11H13.81C13.79 -14.14 11.38 -16.22 7.5 -16.22C3.7 -16.22 1.03 -14.17 1.03 -11.13C1.03 -8.63 2.76 -7.22 5.59 -6.62L7.2 -6.27C8.97 -5.9 9.6 -5.45 9.6 -4.73C9.6 -3.93 8.86 -3.37 7.48 -3.37C5.8 -3.37 4.82 -4.16 4.75 -5.63H0.62C0.64 -1.61 3.36 0.19 7.54 0.19ZM14.65 0H19.5L20.38 -3.07H25.3L26.23 0H31.15L25.76 -16.01H19.83ZM21.31 -6.32C21.87 -8.27 22.32 -10.36 22.76 -12.45C23.24 -10.36 23.76 -8.27 24.34 -6.32ZM38.68 0.19C42.73 0.19 45.17 -1.56 45.17 -4.73C45.17 -7.15 43.7 -8.87 40.16 -9.62L38.85 -9.9C37.34 -10.23 36.71 -10.67 36.71 -11.43C36.71 -12.14 37.3 -12.65 38.64 -12.65C40.05 -12.65 40.71 -12.04 40.79 -11H44.96C44.93 -14.14 42.52 -16.22 38.64 -16.22C34.84 -16.22 32.17 -14.17 32.17 -11.13C32.17 -8.63 33.9 -7.22 36.73 -6.62L38.34 -6.27C40.11 -5.9 40.74 -5.45 40.74 -4.73C40.74 -3.93 40 -3.37 38.62 -3.37C36.94 -3.37 35.96 -4.16 35.89 -5.63H31.76C31.79 -1.61 34.5 0.19 38.68 0.19Z" fill="#fff" transform="translate(4 40.5) scale(0.95)"/><path d="M8.21 99.71C5.72 98.74 4.30 96.94 3.08 93.20C2.42 91.17 2.35 91.00 1.61 90.12C0.09 88.28 -0.37 85.95 0.51 84.46C0.85 83.88 2.91 81.90 4.57 80.56C9.88 76.25 10.22 75.68 10.23 70.99C10.24 68.85 10.24 68.85 9.48 67.15C8.08 64.02 7.66 61.56 7.66 56.62C7.66 53.95 7.46 52.78 6.65 50.65C5.58 47.85 5.38 46.65 5.60 44.57C5.75 43.15 5.74 43.00 5.37 41.61C4.86 39.70 4.87 38.85 5.44 37.20C5.79 36.19 5.89 35.62 5.89 34.77C5.90 32.82 6.11 31.91 6.97 30.07C9.80 24.05 10.07 22.80 10.31 14.21C10.46 8.65 10.50 8.09 10.84 7.03C11.29 5.66 13.19 3.42 14.80 2.39C15.37 2.02 16.21 1.43 16.68 1.08C17.87 0.16 18.34 0.00 19.85 0.00C22.52 0.00 23.51 0.51 25.13 2.72C27.30 5.69 27.49 6.17 27.69 9.43C27.91 12.86 28.04 13.53 28.86 15.30C29.85 17.43 29.91 17.73 30.00 21.41C30.09 25.06 30.04 25.46 29.12 27.74C28.48 29.34 28.38 30.39 28.70 31.82C28.79 32.19 28.93 33.42 29.01 34.55C29.10 35.68 29.20 36.70 29.24 36.82C29.27 36.94 29.40 37.87 29.53 38.88C29.65 39.89 29.92 41.55 30.11 42.56C30.82 46.27 31.07 48.86 31.07 52.67C31.07 54.29 31.15 56.48 31.24 57.53C31.52 60.78 31.51 60.88 30.74 62.53C29.80 64.54 29.78 64.82 30.32 67.02C31.18 70.48 31.10 72.64 30.04 74.84C29.71 75.54 29.33 76.66 29.17 77.42C28.68 79.71 28.40 79.94 25.78 80.20C22.71 80.51 21.32 81.24 20.45 83.01C19.46 85.01 20.09 87.61 21.98 89.36C24.42 91.63 24.59 91.88 24.59 93.24C24.60 95.97 23.16 97.01 19.09 97.22C14.80 97.44 14.79 97.45 12.53 99.18C11.39 100.05 9.63 100.27 8.21 99.71Z" fill="#fff" transform="translate(51.1 10) scale(0.26)"/><circle cx="55.2" cy="39" r="2.3" fill="#fff"/><path d="M10 49 L21 52 L44 45" fill="none" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h1>Every sport. Every level.<br>All live.</h1>
       <p class="lead">Scores, schedules and results for your middle school, high school, college and pro teams, in one free app. Straight from the official sources.</p>
       <div class="cta">
@@ -128,7 +128,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 0 40px}
 
     <section id="install" aria-labelledby="installTitle">
       <h2 id="installTitle">Install it</h2>
-      <p class="sub">SAS Sports installs from your web browser and sits on your home screen like any other app. It updates itself.</p>
+      <p class="sub">No SAS Sports installs from your web browser and sits on your home screen like any other app. It updates itself.</p>
       <div class="tabs" role="tablist" aria-label="Your device">
         <button type="button" class="tab" role="tab" id="tab-iphone" aria-controls="pane-iphone" aria-selected="true">iPhone / iPad</button>
         <button type="button" class="tab" role="tab" id="tab-android" aria-controls="pane-android" aria-selected="false" tabindex="-1">Android</button>
@@ -153,8 +153,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 0 40px}
           <li>A sheet slides up. <b>Scroll down</b> past the row of contacts and apps to the list of actions, and tap <span class="key"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg> Add to Home Screen</span>.
             <ul class="plain sm"><li>Don't see it? Scroll all the way down, tap <b>Edit Actions…</b>, and add <b>Add to Home Screen</b>.</li></ul>
           </li>
-          <li>Leave the name as <b>SAS Sports</b>. If you see <b>Open as Web App</b>, leave it switched <b>on</b>. Tap <span class="key">Add</span> at the top right.</li>
-          <li>The <span class="mini">SAS</span> icon is now on your home screen (swipe over if your first page is full). <b>Always open SAS Sports from that icon</b>, not from Safari: that's what makes it the app, full screen and with alerts.</li>
+          <li>Leave the name as <b>No SAS Sports</b>. If you see <b>Open as Web App</b>, leave it switched <b>on</b>. Tap <span class="key">Add</span> at the top right.</li>
+          <li>The <img class="mini" src="/icons/icon-192.png" alt="No SAS Sports"> icon is now on your home screen (swipe over if your first page is full). <b>Always open No SAS Sports from that icon</b>, not from Safari: that's what makes it the app, full screen and with alerts.</li>
         </ol>
 
         <h3 class="ph">iPad</h3>
@@ -162,11 +162,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 0 40px}
 
         <h3 class="ph">Turn on game alerts (optional)</h3>
         <ol class="steps">
-          <li>Open SAS Sports <b>from the home screen icon</b> and star your teams with <span class="key">☆ Favorite</span>.</li>
+          <li>Open No SAS Sports <b>from the home screen icon</b> and star your teams with <span class="key">☆ Favorite</span>.</li>
           <li>Tap <span class="key">Alerts</span> at the top, then <span class="key">Allow</span> when your iPhone asks.</li>
           <li>You'll get one alert when a favorite's game starts and one with the final score.</li>
         </ol>
-        <p class="plain-p sm">Alerts need iOS 16.4 or newer (Settings → General → About → iOS Version). Tapped <b>Don't Allow</b> by mistake? Go to Settings → Notifications → SAS Sports and turn on Allow Notifications.</p>
+        <p class="plain-p sm">Alerts need iOS 16.4 or newer (Settings → General → About → iOS Version). Tapped <b>Don't Allow</b> by mistake? Go to Settings → Notifications → No SAS Sports and turn on Allow Notifications.</p>
 
         <h3 class="ph">Using Chrome on iPhone?</h3>
         <p class="plain-p sm">It works too on iOS 16.4 or newer: tap <span class="key"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg></span> in the address bar, then <span class="key">Add to Home Screen</span>. If you don't see it, use Safari.</p>
@@ -175,7 +175,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 0 40px}
         <ol class="steps">
           <li>Open this page in <b>Chrome</b>.</li>
           <li>Tap <span class="key">Install the app</span> at the top of this page, or open Chrome's <span class="key">⋮</span> menu and tap <span class="key">Install app</span> (or <span class="key">Add to Home screen</span>).</li>
-          <li>Tap <span class="key">Install</span>. SAS Sports shows up with your other apps.</li>
+          <li>Tap <span class="key">Install</span>. No SAS Sports shows up with your other apps.</li>
         </ol>
       </div>
       <div class="panel" role="tabpanel" id="pane-computer" aria-labelledby="tab-computer" hidden>
@@ -238,7 +238,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 0 40px}
               <label><input type="radio" name="kind" value="other"><span>Other</span></label>
             </div>
           </fieldset>
-          <label>Your feedback<textarea name="message" id="fbMessage" maxlength="2000" required placeholder="What would make SAS Sports better for you?"></textarea></label>
+          <label>Your feedback<textarea name="message" id="fbMessage" maxlength="2000" required placeholder="What would make No SAS Sports better for you?"></textarea></label>
           <div class="row2">
             <label>Team or page <small>(optional)</small><input name="team" maxlength="120" autocomplete="off" placeholder="e.g. Manhattan HS volleyball"></label>
             <label>Email or phone <small>(optional, if you'd like a reply)</small><input name="contact" maxlength="120" autocomplete="email" inputmode="email"></label>
@@ -261,7 +261,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 0 40px}
     </section>
   </main>
 
-  <footer>SAS Sports · Every sport. Every level. All live. · <a href="/">Open the app</a></footer>
+  <footer>No SAS Sports · Every sport. Every level. All live. · <a href="/">Open the app</a></footer>
 </div>
 
 <script>
@@ -317,7 +317,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 0 40px}
   $('#copyBtn').addEventListener('click',e=>copy(e.currentTarget));
   const shareBtn=$('#shareBtn');
   if(!navigator.share)shareBtn.hidden=true;
-  shareBtn.addEventListener('click',()=>navigator.share({title:'SAS Sports',text:'Scores, schedules and results for every level, from middle school to pro. Free app:',url:link}).catch(()=>{}));
+  shareBtn.addEventListener('click',()=>navigator.share({title:'No SAS Sports',text:'Scores, schedules and results for every level, from middle school to pro. Free app:',url:link}).catch(()=>{}));
 
   // Feedback
   const form=$('#feedbackForm'),status=$('#fbStatus'),send=$('#fbSend');

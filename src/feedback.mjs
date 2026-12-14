@@ -48,7 +48,7 @@ export async function feedbackRoute(request,env,url,{json,sameSecret,notify=null
   if(request.method!=='POST')return json({detail:'Use POST'},405);
   // Only this site's own page sends notes.
   const origin=request.headers.get('origin');
-  if(origin&&origin!==url.origin)return json({detail:'Send feedback from the SAS Sports page'},403);
+  if(origin&&origin!==url.origin)return json({detail:'Send feedback from the No SAS Sports page'},403);
   const text=await request.text();
   if(text.length>8192)return json({detail:'That note is too long'},413);
   let body=null;try{body=JSON.parse(text)}catch{}
