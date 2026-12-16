@@ -352,7 +352,7 @@ import {applyCollegeXcTimerMeets} from './college-xc-timers.mjs';
 import {feedbackRoute,FEEDBACK_TABLE_SQL} from './feedback.mjs';
 import {usageRoute,usageStats} from './usage.mjs';
 
-const VERSION='4.335.0-no-sas-sports';
+const VERSION='4.336.0-live-cert';
 
 const FEED_FRESH_MS=25*1000;
 // A feed with a game in progress is rebuilt sooner: the page re-fetches it
@@ -3567,6 +3567,23 @@ async function featuredAthletes(schoolId,sport){
       if(profiles.length>=18&&pinned.every(name=>profiles.some(profile=>profile.name===name)))break;
     }catch{}
   }
+  // A new season's roster page can go up before its players are posted
+  // (Alabama's 2027 baseball roster, Dec 2026). Until it has players, read
+  // last season's roster (owner, 2026-12-16: "Use last season").
+  if(!profiles.length){
+    const year=new Date().getUTCFullYear(),seasons=[`${year}`,`season/${year}`,`${year-1}-${String(year).slice(2)}`,`season/${year-1}-${String(year).slice(2)}`,`${year-1}`];
+    seasonLoop:for(const rosterUrl of rosterUrls(school,sport))for(const season of seasons){
+      if(/\/roster\/(?:season\/)?\d{4}/.test(rosterUrl))break;
+      try{
+        const seasonUrl=`${rosterUrl.replace(/\/$/,'')}/${season}`;
+        const r=await sourceFetch(seasonUrl,{},{ttl:SOURCE_TTL.listing});if(!r.ok)continue;
+        const raw=await r.text();
+        let discovered=rosterProfiles(raw,r.url||seasonUrl);
+        if(sharedTrack)discovered=distanceRunners(discovered,rosterPositions(raw,r.url||seasonUrl));
+        if(discovered.length){profiles.push(...discovered);break seasonLoop}
+      }catch{}
+    }
+  }
   // Roster-card portraits are the most reliable source. Put those athletes
   // first, then retain the daily shuffle within each group.
   const overrideFor=profile=>profile.instagram_url||VERIFIED_TEAM_TAG_INSTAGRAM.get(`${schoolId}|${sport}|${profile.name}`)||null;
@@ -3600,10 +3617,12 @@ async function featuredAthletes(schoolId,sport){
     }));
     // Colorado's ski roster publishes only two personal Instagram links; the
     // third slot takes an official roster profile, as the slower path does.
-    if(schoolModule(schoolId)?.school.profileFillSports?.has(sport)&&selected.length<3){
+    // Every school's remaining slots take official roster profiles, those
+    // with a portrait first, then initials (owner, 2026-12-16).
+    if(selected.length<3){
       const used=new Set(selected.map(athlete=>athlete.profile_url));
-      selected.push(...profiles.filter(profile=>!used.has(profile.url)&&profile.image_url).sort((a,b)=>dailyRank(a.name)-dailyRank(b.name)).slice(0,3-selected.length)
-        .map(profile=>({name:profile.name,instagram_url:null,profile_url:profile.url,image_url:profile.image_url})));
+      const rest=profiles.filter(profile=>!used.has(profile.url)).sort((a,b)=>Number(Boolean(b.image_url))-Number(Boolean(a.image_url))||dailyRank(a.name)-dailyRank(b.name));
+      selected.push(...rest.slice(0,3-selected.length).map(profile=>({name:profile.name,instagram_url:null,profile_url:profile.url,image_url:profile.image_url||null})));
     }
     return selected;
   }
@@ -3679,10 +3698,10 @@ async function featuredAthletes(schoolId,sport){
     .filter(profile=>!used.has(profile.url)&&profile.image_url)
     .sort((a,b)=>dailyRank(a.name)-dailyRank(b.name))
     .map(profile=>({name:profile.name,instagram_url:null,profile_url:profile.url,image_url:profile.image_url}));
-  // A module may let profiles without a published portrait fill the slots
-  // (California's gymnastics rosters, Oct 14: no athlete photos yet); the
-  // page shows initials.
-  if(schoolModule(schoolId)?.school.portraitlessProfileSports?.has(sport)){
+  // Profiles without a published portrait fill any slots left, and the page
+  // shows initials (California's gymnastics, Oct 14; every school, owner
+  // 2026-12-16: "Show with initials").
+  {
     const shown=new Set([...selected,...officialProfiles].map(athlete=>athlete.profile_url));
     officialProfiles.push(...profiles.filter(profile=>!shown.has(profile.url)).sort((a,b)=>dailyRank(a.name)-dailyRank(b.name))
       .map(profile=>({name:profile.name,instagram_url:null,profile_url:profile.url,image_url:null})));
@@ -5810,10 +5829,15 @@ function parseWmtScheduleCards(raw,school,sport,sourceUrl,now){
     // calendar day has ended; future time labels remain Upcoming.
     const scheduledDay=new Date(`${dateText}, ${year} 23:59:59`);
     if(eventType(sport)==='MEET'&&!Number.isNaN(scheduledDay.getTime())&&scheduledDay<now)completed=true;
+    // "L, Loss 25-10" (Arkansas's new WMT cards, Dec 2026) puts the comma
+    // before the screen-reader word.
     const scoreText=rawResult||visibleText(block);
-    const score=scoreText.match(/\b([WLTD])\b\s*(?:Win|Loss|Tie|Draw)?\s*,?\s*(\d+)\s*[-–]\s*(\d+)/i)
-      ||visibleText(block).match(/\b([WLTD])\b\s*(?:Win|Loss|Tie|Draw)?\s*,?\s*(\d+)\s*[-–]\s*(\d+)/i);
+    const score=scoreText.match(/\b([WLTD])\b\s*,?\s*(?:Win|Loss|Tie|Draw)?\s*,?\s*(\d+)\s*[-–]\s*(\d+)/i)
+      ||visibleText(block).match(/\b([WLTD])\b\s*,?\s*(?:Win|Loss|Tie|Draw)?\s*,?\s*(\d+)\s*[-–]\s*(\d+)/i);
     const meaningfulResult=/^(?:[WLTD]\b|Win\b|Loss\b|Tie\b|Draw\b|Final\b|Completed\b|No Team Scores\b|\d+(?:st|nd|rd|th)\b)/i.test(rawResult||'');
+    // Some publishers list the winner's score first ("L, Loss 26-23",
+    // Arkansas's new cards, Dec 2026): a W or L decides whose score is whose.
+    if(score){const outcome=score[1].toUpperCase(),hi=String(Math.max(+score[2],+score[3])),lo=String(Math.min(+score[2],+score[3]));if(outcome==='W')[score[2],score[3]]=[hi,lo];else if(outcome==='L')[score[2],score[3]]=[lo,hi];}
     const result=score?`${score[1].toUpperCase()}, ${score[2]}-${score[3]}`:(completed?(meaningfulResult?rawResult:'Completed'):null);
     const date=`${dateText}, ${year}`;
     const event=makeEvent({school,sport,status:completed?'Final':'Upcoming',relation,opponent,date,time,schoolScore:score?.[2]||null,oppScore:score?.[3]||null,resultText:result,sourceUrl,now});
