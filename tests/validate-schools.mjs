@@ -61,8 +61,9 @@ function validateEvent(event,schoolId,sport){
 // Team accounts and name guesses are never substituted for missing links.
 function validateAthlete(athlete,protectedSchool,sport,officialHosts){
   assert.ok(/\S+\s+\S+/.test(athlete.name),'athlete name is missing or looks like a jersey number');
-  const fallbackAllowed=(protectedSchool?.athlete_profile_fallback_sports||[]).includes(sport);
-  if(athlete.instagram_url==null&&fallbackAllowed){
+  // Every school may fill slots with official roster profiles (owner,
+  // 2026-12-16: "Allow roster fill").
+  if(athlete.instagram_url==null){
     let profile=null;try{profile=new URL(athlete.profile_url)}catch{}
     assert.ok(profile?.protocol==='https:'&&officialHosts.some(host=>profile.hostname.replace(/^www\./,'').endsWith(host))&&/\/roster\//.test(profile.pathname),'profile-only athlete lacks an official roster profile');
     return;

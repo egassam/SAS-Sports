@@ -114,6 +114,9 @@ contains(worker,/schedule-default-event__name/,'Default-event WMT opponent names
 contains(worker,/matchText\(name\)!==matchText\(school\.name\)/,'The selected school must not be mistaken for its opponent');
 contains(worker,/schedule-event-item__opponent-name/,'Current WMT Nuxt opponent names must be supported');
 contains(worker,/schedule-event-item-result__label/,'Current WMT Nuxt result labels must be supported');
+contains(worker,/\\b\(\[WLTD\]\)\\b\\s\*,\?\\s\*\(\?:Win\|Loss/,'"L, Loss 26-23" (comma before the result word) must be read as a score');
+contains(worker,/if\(outcome==='W'\)\[score\[2\],score\[3\]\]=\[hi,lo\];else if\(outcome==='L'\)\[score\[2\],score\[3\]\]=\[lo,hi\]/,'Winner-first WMT scores must be assigned to the right team by the W or L');
+contains(worker,/seasonLoop:for\(const rosterUrl of rosterUrls\(school,sport\)\)/,'An empty new-season roster must fall back to last season (owner, 2026-12-16)');
 contains(page,/Schedule and roster readiness are independent contracts/,'Athlete loading must remain independent of schedule-parser success');
 contains(worker,/schedule-event-item--completed/,'WMT completed events must be recognized as results');
 contains(worker,/No Team Scores\\b\|\\d\+\(\?:st\|nd\|rd\|th\)/,'WMT meet completion must require a published placement or result');
