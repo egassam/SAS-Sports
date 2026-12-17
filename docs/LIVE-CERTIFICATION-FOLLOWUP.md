@@ -40,4 +40,5 @@ the other three. Fixed (`4.337.0-live-cert-3`):
 2. **Weekly full isolation (Dec 15):** "Kansas City Volleyball changed after loading North Dakota
    State Volleyball". Not reproducible on Dec 16 (the same before and after), likely a cache
    refresh between calls. Watch the next Monday run.
-3. Optional: GitHub warns that actions/checkout@v4 and setup-node@v4 run on deprecated Node 20.
+3. ~~GitHub warns that actions/checkout@v4 and setup-node@v4 run on deprecated Node 20~~: fixed
+   Dec 17, both now v7 (Node 24) in every workflow.
