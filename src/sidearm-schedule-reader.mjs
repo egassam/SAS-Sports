@@ -87,8 +87,9 @@ export function createSidearmScheduleReader(config,{makeEvent,eventType=()=>'GAM
     let url;try{url=new URL(sourceUrl);}catch{return null;}
     // A site may answer from its www host (scsuathletics.com redirects to
     // www.scsuathletics.com, Oct 23): the same site.
+    // A season's own page ("/schedule/2026") is read as the sport's page.
     const bare=name=>String(name||'').toLowerCase().replace(/^www\./,'');
-    if(bare(url.hostname)!==bare(host)||!/^\/sports\/[^/]+\/schedule\/?$/.test(url.pathname))return null;
+    if(bare(url.hostname)!==bare(host)||!/^\/sports\/[^/]+\/schedule(?:\/\d{4}(?:-\d{2})?)?\/?$/.test(url.pathname))return null;
     const pageGames=sidearmScheduleGames(raw);
     // A season published with no events yet ("2027 Stunt Schedule", Pacific
     // and UC Davis, Oct 22) or SIDEARM's empty "@season @sport" template is a
