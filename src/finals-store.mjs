@@ -85,7 +85,8 @@ export const exactFinal=(a,b)=>day(a)===day(b)&&(a.team_label||'')===(b.team_lab
 // (September 5, Johnson County Community College) had been stored with
 // LetsGoRun's Manhattan XC Invitational places from the same day; the folder
 // check (meetProFolderFits) no longer gives them, and the store listed them
-// again. Each entry: school, sport, the event's day, and why.
+// again. Each entry: school, sport, the event's day, and why (and the team,
+// for one team's).
 export const RETRACTED_FINALS=[
   {school:'junction-city-ks',sport:'Cross Country',date:'2026-09-05',reason:'Manhattan XC Invitational places shown on the Greg Wilson Classic (PR #527)'},
   // November 6 (diff:feeds for Shawnee, Douglas and Saline counties): saved on November 4 from a MaxPreps
@@ -100,10 +101,16 @@ export const RETRACTED_FINALS=[
   // "Central Kansas League Cross Country Meet" were stored as two finals; the alias makes them one built
   // card with the MileSplit Live results, and the leftover row was listed again beside it in production.
   {school:'hillsboro-ks',sport:'Cross Country',date:'2026-10-15',reason:'Second card for the CKL meet (Bound\'s team place, stored before the #575 alias); the built CKL card has the full results'},
-  {school:'smoky-valley-ks',sport:'Cross Country',date:'2026-10-15',reason:'Second card for the CKL meet (Bound\'s team place, stored before the #575 alias); the built CKL card has the full results'}];
+  {school:'smoky-valley-ks',sport:'Cross Country',date:'2026-10-15',reason:'Second card for the CKL meet (Bound\'s team place, stored before the #575 alias); the built CKL card has the full results'},
+  // December 17: Rhode Island's Atlantic 10 tournament game against Davidson (men's, Nov 6) was stored at
+  // 0-0 twice while it was played (as "Davidson" on Nov 6 and as "Atlantic 10 Tournament" on Nov 7); the
+  // official page lists it once, T 2-2, and the two rows came back beside it.
+  {school:'rhode-island',sport:'Soccer',team:"Men's",date:'2026-11-06',reason:'0-0 copy of the A-10 game stored while it was played; the page lists it T 2-2'},
+  {school:'rhode-island',sport:'Soccer',team:"Men's",date:'2026-11-07',reason:'0-0 copy of the A-10 game stored while it was played; the page lists it T 2-2'}];
 export function retractedFinal(school,sport,event,list=RETRACTED_FINALS){
   const date=String(event?.start_time||'').slice(0,10);
-  return list.some(r=>r.school===school&&r.sport===sport&&r.date===date);
+  // An entry with a team ("Men's") is that team's only.
+  return list.some(r=>r.school===school&&r.sport===sport&&r.date===date&&(!r.team||r.team===event?.team_label));
 }
 export function mergeFinals(built,stored,{now=new Date().toISOString(),source=null,compatible=null,write=true}={}){
   const events=[...built],writes=[],keys=finalKeys(built),used=new Set(),claimed=new Set();

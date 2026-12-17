@@ -241,5 +241,24 @@ void [parse,line,ownRecapsOnly,live];
 }
 // END generated
 
+// Dec 17: the football page moved on to the 2027 schedule (12 games, none
+// this season) and the feed was empty; this season's results are read from
+// the season's own page ("/schedule/2026"). Without that page, the feed
+// stays empty as before.
+{
+  const season=fixture('football-schedule.html.gz'),next=season.replace(/2026/g,'2027');
+  const RealDate=Date,at=new RealDate('2026-12-17T15:00:00Z');
+  globalThis.Date=class extends RealDate{constructor(...a){super(...(a.length?a:[at]))}static now(){return at.getTime()}};
+  try{
+    recapFixtures.set(page('football'),next);recapFixtures.set(page('football')+'/2026',season);recapFixtures.set('https://bcuathletics.com/sports/football/archives','');
+    const result=await worker.fetchLive('bethune-cookman','Football'),group=worker.groupEvents(result.events)[0];
+    assert.deepEqual(result.source_urls,[page('football')+'/2026']);
+    assert.equal(group.results.length,8);
+    assert.equal(line(group.results.at(-1)),'Final Sep 3 Bethune-Cookman at UCF | L, 6-73');
+    recapFixtures.delete(page('football')+'/2026');
+    assert.equal(worker.groupEvents((await worker.fetchLive('bethune-cookman','Football')).events).length,0,'with no season page the feed is empty');
+  }finally{globalThis.Date=RealDate;recapFixtures.delete(page('football'));recapFixtures.delete('https://bcuathletics.com/sports/football/archives');requests.length=0;}
+}
+
 assert.equal(requests.length,0,'no unexpected network requests');
 console.log("Bethune-Cookman module checks passed");

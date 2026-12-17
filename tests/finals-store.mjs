@@ -208,6 +208,9 @@ const worker=Function(...Object.keys(deps),source+';return {withStoredFinals,set
   assert.equal(retractedFinal('junction-city-ks','Cross Country',{start_time:'2026-09-05T13:00:00.000Z'}),true);
   assert.equal(retractedFinal('junction-city-ks','Cross Country',{start_time:'2026-09-19T13:00:00.000Z'}),false);
   assert.equal(retractedFinal('junction-city-ks','Football',{start_time:'2026-09-05T23:00:00.000Z'}),false);
+  // An entry with a team is that team's only (Rhode Island's men's A-10 game, Dec 17).
+  assert.equal(retractedFinal('rhode-island','Soccer',{start_time:'2026-11-07T12:00:00.000Z',team_label:"Men's"}),true);
+  assert.equal(retractedFinal('rhode-island','Soccer',{start_time:'2026-11-07T17:00:00.000Z',team_label:"Women's"}),false);
   const db=fakeD1(),env={CATALOG_DB:db},now=new Date('2026-11-05T22:00:00Z'),jc=schools.find(s=>s.id==='junction-city-ks');
   worker.setScope(`https://${worker.PRODUCTION_HOST}/live/feed/grouped`);
   const meet=(date,name,headline)=>({...game(date,name),event_type:'MEET',status:'Final',headline,results:[{group:'Boys',participant:'Junction City team',result:headline}],meet_results_verified:true});
@@ -219,4 +222,8 @@ const worker=Function(...Object.keys(deps),source+';return {withStoredFinals,set
 // Wired into every middle and high school build, and reported on /live/status.
 assert.ok(source.includes('if(isHighSchool(school))return withStoredFinals(await withStateBracket(await fetchHighSchool(school,sport,now,aiTargetId,env),school,sport,now),school,sport,env,now,aiTargetId);'));
 assert.ok(source.includes('...(result.finals_store?{finals_store:result.finals_store}:{})'));
+// A college final read only from a live scoreboard is neither stored nor
+// listed again from the store (Towson and Rhode Island soccer, Dec 17).
+assert.ok(source.includes("const scoreboardOnly=event=>!isHighSchool(school)&&event?.verification_state==='live_scoreboard';"));
+assert.ok(source.includes('writes=merged.writes.filter(w=>!scoreboardOnly(w.event))'));
 console.log('finals-store: ok');

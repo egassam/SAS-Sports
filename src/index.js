@@ -352,7 +352,7 @@ import {applyCollegeXcTimerMeets} from './college-xc-timers.mjs';
 import {feedbackRoute,FEEDBACK_TABLE_SQL} from './feedback.mjs';
 import {usageRoute,usageStats} from './usage.mjs';
 
-const VERSION='4.336.0-live-cert';
+const VERSION='4.337.0-live-cert-3';
 
 const FEED_FRESH_MS=25*1000;
 // A feed with a game in progress is rebuilt sooner: the page re-fetches it
@@ -5261,8 +5261,13 @@ async function withStoredFinals(result,school,sport,env,now,aiTargetId=null){
   try{
     await ensureFinalsTable(db);
     const {results:rows=[]}=await db.prepare('SELECT event_key AS key, event, sig, history FROM finals WHERE scope=? AND school=? AND sport=? AND date BETWEEN ? AND ?').bind(scope,school.id,sport,year.start,year.end).all();
-    const kept=rows.filter(r=>{try{return!retractedFinal(school.id,sport,typeof r.event==='string'?JSON.parse(r.event):r.event)}catch{return true}});
-    const {events,writes}=mergeFinals(result.events,kept,{now:now.toISOString(),compatible:namesCompatible,write:!aiTargetId});
+    // A college final read only from a live scoreboard (ESPN) is no
+    // official result: never stored, and a row stored before is not listed
+    // again (Towson's UNC Wilmington and Rhode Island's Davidson soccer
+    // finals, Dec 17, beside the official pages' own cards).
+    const scoreboardOnly=event=>!isHighSchool(school)&&event?.verification_state==='live_scoreboard';
+    const kept=rows.filter(r=>{try{const event=typeof r.event==='string'?JSON.parse(r.event):r.event;return!retractedFinal(school.id,sport,event)&&!scoreboardOnly(event)}catch{return true}});
+    const merged=mergeFinals(result.events,kept,{now:now.toISOString(),compatible:namesCompatible,write:!aiTargetId}),events=merged.events,writes=merged.writes.filter(w=>!scoreboardOnly(w.event));
     // A stored game saved before the "-2" ids (November 7) can come back
     // with its doubleheader partner's id: each card keeps an id of its own.
     const idCount=new Map();for(const e of events){const n=(idCount.get(e.id)||0)+1;idCount.set(e.id,n);if(n>1)e.id=`${e.id}-${n}`;}
@@ -7355,7 +7360,10 @@ function reconcileScoreboardEvents(scheduleEvents,scoreEvents,{keepUnjoined=fals
     // the game showed live and still upcoming). With both teams on the
     // schedule, the board's path names the team (Old Dominion soccer).
     const boardLabel=scoreboardBoardLabel(score.live_score_source);
-    const label=score.team_label||(labels.size===1?[...labels][0]:labels.has(boardLabel)?boardLabel:null);
+    // A schedule with one unlabeled team (Towson's women's soccer, Nov 14:
+    // the women's board's UNC Wilmington final beside the page's "(1S) UNCW")
+    // is that board's team.
+    const label=labels.size===1&&labels.has(null)?null:score.team_label||(labels.size===1?[...labels][0]:labels.has(boardLabel)?boardLabel:null);
     const sameDay=index=>{const event=events[index];return index<scheduleEvents.length&&!joined.has(index)&&event.sport===score.sport&&scoreboardDateKey(event.start_time)===day&&(event.team_label||null)===label;};
     // A doubleheader game joins the official game with its number; any other
     // score joins the first official game that day no other score has taken.
@@ -7551,6 +7559,22 @@ async function completedFromStories(events,school){
 // saved copies; otherwise its finals are written and this school year's
 // stored finals are read back (a final a later source read drops, such as a
 // meet whose results page failed, is listed again).
+// This season's own schedule page: "<page>/2026" for a fall sport,
+// "<page>/2026-27" for one across the academic year. Used only when the
+// sport's page lists no game this season and has moved on to the next (a
+// page still showing last season is left as it is); null when that page
+// has none.
+async function currentSeasonPage(url,school,sport,now,env,aiTargetId){
+  let path;try{path=new URL(url).pathname}catch{return null}
+  if(!/\/schedule\/?$/.test(path))return null;
+  const local=schoolNow(now,school),year=activeFallSeasonYear(local);
+  const season=FALL_SEASON_SPORTS.has(sport)?`${year}`:ACADEMIC_YEAR_SPORTS.has(sport)?`${year}-${String(year+1).slice(2)}`:null;
+  if(!season)return null;
+  try{
+    const item=await fetchUrl(`${url.replace(/\/$/,'')}/${season}`,school,sport,now,env,aiTargetId);
+    return item.ok&&filterActiveSeason(item.events,sport,local).length?item:null;
+  }catch{return null}
+}
 async function fetchLive(schoolId,sport,env=null,aiTargetId=null){
   const result=await fetchLiveSource(schoolId,sport,env,aiTargetId),school=catalogSchool(schoolId);
   if(!school||isHighSchool(school)||isPro(school)||result.official_failed)return result;
@@ -7570,7 +7594,12 @@ async function fetchLiveSource(schoolId,sport,env=null,aiTargetId=null){
   for(const url of urls){
     if(combined&&successful.length&&teamLabelForSource(school,sport,url)==null)continue;
     try{
-      const item=await fetchUrl(url,school,sport,now,env,aiTargetId);
+      let item=await fetchUrl(url,school,sport,now,env,aiTargetId);
+      // A page already showing next season (Bethune-Cookman football, Dec
+      // 17: the 2027 schedule, 12 games, none this season) leaves this
+      // season's results on the season's own page (SIDEARM's
+      // "/schedule/2026", linked from the page).
+      if(item.ok&&item.events.some(e=>Date.parse(e.start_time)>now.getTime())&&!filterActiveSeason(item.events,sport,schoolNow(now,school)).length){const season=await currentSeasonPage(url,school,sport,now,env,aiTargetId);if(season)item=season;}
       if(item.ok&&item.events.length){successful.push(item);if(!combined)break;continue}
       if(item.empty_schedule){emptySchedule??=item;continue}
       errors.push(`${item.url}: HTTP ${item.http_status}, labels ${item.label_count}, events ${item.event_count}`);

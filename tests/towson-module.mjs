@@ -339,5 +339,16 @@ void [parse,line,ownRecapsOnly,live];
 }
 // END generated
 
+// Dec 17: the women's board's final ("UNC Wilmington", labeled "Women's")
+// joins the page's unlabeled "(1S) UNCW" card instead of showing beside it.
+{
+  const card={id:'live-towson-soccer-nov-14-2026-1s-uncw-final',school_id:'towson',sport:'Soccer',status:'Final',start_time:'2026-11-14T12:00:00.000Z',opponent:'(1S) UNCW',school_score:'1',opponent_score:'3',headline:'L, 1-3'};
+  const board={id:'live-towson-soccer-november-14-2026-unc-wilmington-final',school_id:'towson',sport:'Soccer',status:'Final',start_time:'2026-11-14T13:00:00.000Z',opponent:'UNC Wilmington',team_label:"Women's",school_score:'1',opponent_score:'3',headline:'L, 1-3',verification_state:'live_scoreboard',live_score_source:'https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/scoreboard?limit=1000&dates=20261114'};
+  const joined=worker.reconcileScoreboardEvents([card],[board]);
+  assert.equal(joined.length,1);
+  assert.equal(joined[0].id,card.id);
+  assert.equal(joined[0].verification_state,'official_schedule+live_scoreboard');
+}
+
 assert.equal(requests.length,0,'no unexpected network requests');
 console.log("Towson module checks passed");
